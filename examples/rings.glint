@@ -1,0 +1,8 @@
+# Colourful interference rings
+let r = sqrt(x*x + y*y);
+let warp = sin(3*x + t) * cos(3*y - t);
+let wave = sin(14*r - 2*t + 2.5*warp);
+let glow = exp(-1.2*r);
+rgb(0.5 + 0.5*sin(wave + t) * glow + 0.2*glow,
+    0.35 + 0.4*sin(wave + t + 2) * glow,
+    0.55 + 0.45*sin(wave + t + 4))

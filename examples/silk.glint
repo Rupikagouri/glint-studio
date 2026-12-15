@@ -1,0 +1,11 @@
+# Domain warping: feed sine waves into other sine waves to get flowing folds
+let ax = x + 0.45*sin(2.3*y + t) + 0.1*sin(5*y);
+let ay = y + 0.45*sin(1.9*ax - t);
+let bx = ax + 0.35*sin(3.1*ay + 1.3*t);
+let by = ay + 0.35*sin(2.7*bx);
+let v = 0.5 + 0.5*sin(3*bx + 2*by);
+let fold = 1 - abs(sin(4*by + 2*ax));
+let crest = fold*fold*fold;
+rgb(0.1 + 0.8*v*v + 0.35*crest,
+    0.08 + 0.35*v + 0.4*crest,
+    0.3 + 0.45*(1 - v) + 0.3*crest)

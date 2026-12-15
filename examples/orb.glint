@@ -1,0 +1,23 @@
+# A lit sphere above a checkerboard floor, with no 3D library: just one formula per pixel
+# Sphere: find the surface height z at this pixel, which is also the normal
+let sx = x / 0.6;
+let sy = (y - 0.15) / 0.6;
+let d = 1 - sx*sx - sy*sy;
+let inside = step(0, d);
+let z = sqrt(max(0, d));
+let light = max(0, 0.6*cos(t)*sx + 0.55*sy + 0.58*z);
+let shine = exp(30 * (light - 1));
+# Floor: perspective comes from dividing by the distance below the horizon
+let depth = 1 / max(0.02, -0.05 - y);
+let fx = floor(x * depth * 1.5);
+let fz = floor(depth * 1.5 + t);
+let check = abs(fx + fz - 2 * floor((fx + fz) / 2));
+let fog = exp(-0.15 * depth);
+let ground = step(y, -0.05);
+let floorRed = mix(0.75, 0.15 + 0.75*check, fog);
+let floorBlue = mix(0.95, 0.35 + 0.6*check, fog);
+let skyRed = mix(0.75, 0.12, max(0, y));
+let skyBlue = mix(0.95, 0.45, max(0, y));
+rgb(mix(mix(skyRed, floorRed, ground), 0.12 + 0.85*light + shine, inside),
+    mix(mix(skyRed + 0.08, floorRed, ground), 0.05 + 0.35*light + shine, inside),
+    mix(mix(skyBlue, floorBlue, ground), 0.12 + 0.3*light + shine, inside))
